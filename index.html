@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Beginner Quiz - Interactive</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #222;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #ffffffee;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 10px;
+      border-left: 5px solid #667eea;
+      background: #f9f9ff;
+      border-radius: 8px;
+    }
+    button {
+      padding: 12px 20px;
+      background: #ff7a18;
+      background: linear-gradient(45deg, #ff7a18, #ffb347);
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;
+      margin: 20px auto;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .explanation {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #444;
+      background: #eef2ff;
+      padding: 10px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🐍 Python Interactive Quiz</h1>
+
+    <form id="quizForm">
+
+      <div class="question">
+        <p>1. What does print() do?</p>
+        <input type="radio" name="q1" value="0"> Takes input<br>
+        <input type="radio" name="q1" value="1"> Shows output<br>
+        <div class="explanation" id="e1"></div>
+      </div>
+
+      <div class="question">
+        <p>2. What is a variable?</p>
+        <input type="radio" name="q2" value="1"> A box to store data<br>
+        <input type="radio" name="q2" value="0"> A command<br>
+        <div class="explanation" id="e2"></div>
+      </div>
+
+      <div class="question">
+        <p>3. Output of: name = \"Alex\" → print(name)</p>
+        <input type="radio" name="q3" value="1"> Alex<br>
+        <input type="radio" name="q3" value="0"> name<br>
+        <div class="explanation" id="e3"></div>
+      </div>
+
+      <div class="question">
+        <p>4. What is 5 + 3?</p>
+        <input type="radio" name="q4" value="1"> 8<br>
+        <input type="radio" name="q4" value="0"> 53<br>
+        <div class="explanation" id="e4"></div>
+      </div>
+
+      <div class="question">
+        <p>5. What happens: print("5" + "3")</p>
+        <input type="radio" name="q5" value="1"> 53<br>
+        <input type="radio" name="q5" value="0"> 8<br>
+        <div class="explanation" id="e5"></div>
+      </div>
+
+      <div class="question">
+        <p>6. If age = 10, output?</p>
+        <input type="radio" name="q6" value="0"> Adult<br>
+        <input type="radio" name="q6" value="1"> Child<br>
+        <div class="explanation" id="e6"></div>
+      </div>
+
+      <div class="question">
+        <p>7. Which is correct variable?</p>
+        <input type="radio" name="q7" value="1"> name = \"Sam\"<br>
+        <input type="radio" name="q7" value="0"> 1name = \"Sam\"<br>
+        <div class="explanation" id="e7"></div>
+      </div>
+
+      <button type="button" onclick="calculateScore()">Submit Quiz 🚀</button>
+
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateScore() {
+      let score = 0;
+      const total = 7;
+
+      const explanations = {
+        e1: "print() displays output on the screen.",
+        e2: "A variable stores data like a box.",
+        e3: "The value inside variable 'name' is printed.",
+        e4: "5 + 3 = 8 (normal addition).",
+        e5: "These are strings, so they join → '53'.",
+        e6: "10 is less than 18 → Child.",
+        e7: "Variable names cannot start with numbers."
+      };
+
+      for (let i = 1; i <= total; i++) {
+        const q = document.querySelector('input[name="q' + i + '"]:checked');
+        const exp = document.getElementById('e' + i);
+
+        if (q) {
+          score += parseInt(q.value);
+          exp.innerHTML = explanations['e' + i];
+        } else {
+          exp.innerHTML = "⚠️ You skipped this question.";
+        }
+      }
+
+      let level = "";
+      if (score <= 3) level = "Beginner 🌱";
+      else if (score <= 5) level = "Growing Learner 🌿";
+      else level = "Strong Beginner 🚀";
+
+      document.getElementById("result").innerHTML =
+        `🎯 Score: ${score}/${total} <br> 💡 Level: ${level} <br><br> Keep going, you're learning like a programmer!`;
+    }
+  </script>
+</body>
+</html>
